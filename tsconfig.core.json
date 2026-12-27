@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true
+  },
+  "include": [
+    "src/domain/**/*.ts",
+    "src/config.ts",
+    "src/errors.ts",
+    "src/logger.ts",
+    "src/payloads.ts",
+    "src/service.ts",
+    "src/storage/**/*.ts"
+  ],
+  "exclude": ["dist", "node_modules", "web", "tests", "scripts"]
+}

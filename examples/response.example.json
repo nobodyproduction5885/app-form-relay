@@ -1,0 +1,60 @@
+{
+  "kind": "form_response",
+  "response": {
+    "schemaVersion": "1.0",
+    "responseId": "53f08bd0-c17f-4be5-b7f6-3f966c6e5a7e",
+    "formId": "project-intake",
+    "formVersion": 1,
+    "status": "submitted",
+    "source": "widget",
+    "answers": {
+      "primary_goal": "production",
+      "public_release": true,
+      "public_name": "Form Relay",
+      "priorities": [
+        "security",
+        "portability",
+        "ux"
+      ],
+      "deployment": "public_cloud",
+      "target_date": "2026-10-01",
+      "budget_ceiling": 250,
+      "notes": "Use a portable MCP Apps implementation with an OpenAI-compatible deployment path."
+    },
+    "displayAnswers": [
+      {
+        "fieldId": "primary_goal",
+        "label": "What is the primary goal?",
+        "value": "production",
+        "displayValue": "Build for production"
+      },
+      {
+        "fieldId": "public_release",
+        "label": "Is a public release intended?",
+        "value": true,
+        "displayValue": "True"
+      },
+      {
+        "fieldId": "public_name",
+        "label": "What public product name should be used?",
+        "value": "Form Relay",
+        "displayValue": "Form Relay"
+      },
+      {
+        "fieldId": "priorities",
+        "label": "Which priorities should control tradeoffs?",
+        "value": [
+          "security",
+          "portability",
+          "ux"
+        ],
+        "displayValue": [
+          "Security",
+          "Portability",
+          "User experience"
+        ]
+      }
+    ],
+    "summary": "Project intent and constraints was submitted. Primary goal: Build for production. Public release: True. Public product name: Form Relay. Priorities: Security, Portability, User experience."
+  }
+}

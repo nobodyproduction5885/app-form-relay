@@ -1,0 +1,69 @@
+{
+  "form": {
+    "schemaVersion": "1.0",
+    "formId": "implementation-decision",
+    "version": 1,
+    "title": "Implementation decision",
+    "description": "Provide the bounded decisions needed before implementation begins.",
+    "fields": [
+      {
+        "id": "target",
+        "type": "single_choice",
+        "label": "What should be built first?",
+        "required": true,
+        "options": [
+          { "value": "proof", "label": "Proof of concept" },
+          { "value": "mvp", "label": "Usable MVP" },
+          { "value": "production", "label": "Production baseline" }
+        ]
+      },
+      {
+        "id": "capabilities",
+        "type": "multi_choice",
+        "label": "Which capabilities are required in the first slice?",
+        "required": true,
+        "validation": {
+          "minSelections": 1,
+          "maxSelections": 3
+        },
+        "options": [
+          { "value": "widget", "label": "Rich form widget" },
+          { "value": "native", "label": "Native form fallback" },
+          { "value": "persistence", "label": "Durable responses" },
+          { "value": "auth", "label": "Multi-user authentication" }
+        ]
+      },
+      {
+        "id": "public_release",
+        "type": "boolean",
+        "label": "Should the first release be public?",
+        "required": true,
+        "defaultValue": false
+      },
+      {
+        "id": "maximum_monthly_cost",
+        "type": "number",
+        "label": "Maximum monthly infrastructure cost in USD",
+        "defaultValue": 0,
+        "validation": {
+          "minimum": 0,
+          "maximum": 10000,
+          "integer": true
+        }
+      },
+      {
+        "id": "decision_date",
+        "type": "date",
+        "label": "Target decision date"
+      }
+    ],
+    "presentation": {
+      "mode": "single_page",
+      "density": "comfortable",
+      "showProgress": false,
+      "reviewBeforeSubmit": false,
+      "persistDraft": false
+    }
+  },
+  "requestId": "implementation-decision-001"
+}

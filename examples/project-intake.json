@@ -1,0 +1,146 @@
+{
+  "form": {
+    "schemaVersion": "1.0",
+    "formId": "project-intake",
+    "version": 1,
+    "title": "Project intent and constraints",
+    "description": "Choose the outcome, release posture, and constraints that should control the implementation plan.",
+    "submitLabel": "Use these decisions",
+    "cancelLabel": "Skip intake",
+    "fields": [
+      {
+        "id": "primary_goal",
+        "type": "single_choice",
+        "label": "What is the primary goal?",
+        "required": true,
+        "options": [
+          {
+            "value": "research",
+            "label": "Research feasibility",
+            "description": "Produce evidence, constraints, and a recommendation before implementation."
+          },
+          {
+            "value": "prototype",
+            "label": "Build a prototype",
+            "description": "Optimize for learning and a working end-to-end demonstration."
+          },
+          {
+            "value": "production",
+            "label": "Build for production",
+            "description": "Optimize for durability, operations, and public or internal use."
+          }
+        ]
+      },
+      {
+        "id": "public_release",
+        "type": "boolean",
+        "label": "Is a public release intended?",
+        "helpText": "Choose false for private, internal, or local-only deployment.",
+        "required": true,
+        "defaultValue": false
+      },
+      {
+        "id": "public_name",
+        "type": "short_text",
+        "label": "What public product name should be used?",
+        "required": true,
+        "placeholder": "Product name",
+        "validation": {
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "visibleWhen": {
+          "fieldId": "public_release",
+          "operator": "equals",
+          "value": true
+        }
+      },
+      {
+        "id": "priorities",
+        "type": "multi_choice",
+        "label": "Which priorities should control tradeoffs?",
+        "helpText": "Select one to three priorities.",
+        "required": true,
+        "validation": {
+          "minSelections": 1,
+          "maxSelections": 3
+        },
+        "options": [
+          { "value": "speed", "label": "Development speed" },
+          { "value": "security", "label": "Security" },
+          { "value": "portability", "label": "Portability" },
+          { "value": "ux", "label": "User experience" },
+          { "value": "maintainability", "label": "Maintainability" }
+        ]
+      },
+      {
+        "id": "deployment",
+        "type": "single_choice",
+        "label": "Where should the first working version run?",
+        "required": true,
+        "defaultValue": "local",
+        "options": [
+          { "value": "local", "label": "Local only" },
+          { "value": "private_cloud", "label": "Private hosted service" },
+          { "value": "public_cloud", "label": "Public hosted service" }
+        ]
+      },
+      {
+        "id": "target_date",
+        "type": "date",
+        "label": "Is there a target decision or launch date?",
+        "helpText": "Optional. Leave blank when no date has been committed."
+      },
+      {
+        "id": "budget_ceiling",
+        "type": "number",
+        "label": "What is the initial infrastructure budget ceiling in USD?",
+        "helpText": "Use 0 for a local or free-tier target.",
+        "defaultValue": 0,
+        "validation": {
+          "minimum": 0,
+          "maximum": 1000000,
+          "step": 1,
+          "integer": true
+        }
+      },
+      {
+        "id": "notes",
+        "type": "long_text",
+        "label": "What constraints or context would materially change the plan?",
+        "placeholder": "Dependencies, exclusions, users, integrations, or non-negotiable requirements",
+        "validation": {
+          "maxLength": 2000
+        }
+      }
+    ],
+    "pages": [
+      {
+        "id": "intent",
+        "title": "Intent",
+        "description": "Define the outcome and release posture.",
+        "fieldIds": ["primary_goal", "public_release", "public_name"]
+      },
+      {
+        "id": "constraints",
+        "title": "Constraints",
+        "description": "Set priorities, deployment, timing, and budget.",
+        "fieldIds": ["priorities", "deployment", "target_date", "budget_ceiling"]
+      },
+      {
+        "id": "context",
+        "title": "Context",
+        "description": "Add only information that changes the implementation decision.",
+        "fieldIds": ["notes"]
+      }
+    ],
+    "presentation": {
+      "mode": "stepper",
+      "density": "comfortable",
+      "showProgress": true,
+      "reviewBeforeSubmit": true,
+      "persistDraft": false
+    }
+  },
+  "requestId": "project-intake-001"
+}
