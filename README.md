@@ -1,24 +1,36 @@
 # Form Relay
 
+**Developer tool** · Source under review
+
 Collect structured responses through forms in compatible MCP clients.
 
-## Source overview
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-The workspace includes `src/`, `web/`, `tests/`, `examples/`.
+## Try a small example
 
-See `package.json` for dependencies and toolchain settings.
+Start with [`examples/project-intake.json`](examples/project-intake.json).
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Review the field definitions. Use a fictional response and a short expiry, then confirm the record is removed. Full plugin validation expects separately packaged registration materials.
 
-## Local data
+## Scope and data
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+This source tree includes the form server and client code. Full plugin validation requires additional files. Configure allowed hosts, origins and response retention before testing.
 
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-## Source checks
+## Check the source
 
-- Install dependencies with npm ci --ignore-scripts and run npm run build.
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+```
+
+The Compose example publishes port 7180 on loopback. Configure the permitted origins and hosts explicitly before starting the service.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-MIT. See the root license file for the applicable terms. Third-party material retains its own terms.
+[MIT](LICENSE) applies to the original project material. Third-party components retain their own terms.

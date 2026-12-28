@@ -2,7 +2,7 @@ services:
   form-relay:
     build: .
     ports:
-      - "7180:7180"
+      - "127.0.0.1:7180:7180"
     environment:
       FORM_RELAY_ENV: production
       FORM_RELAY_HOST: 0.0.0.0
