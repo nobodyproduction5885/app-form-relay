@@ -20,7 +20,7 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
-Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts](package.json) for the full command list. Start in a clean checkout at the repository root.
 
 ```sh
 npm ci --ignore-scripts
@@ -28,6 +28,8 @@ npm run build
 ```
 
 The Compose example publishes port 7180 on loopback. Configure the permitted origins and hosts explicitly before starting the service.
+
+The `conformance:form-contracts` command requires a separate runner absent from this checkout. Compare the fields in the [sample form](examples/project-intake.json) with the submitted record and check expiry using fictional data. Keep external contract conformance marked unverified.
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
