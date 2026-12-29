@@ -9,6 +9,7 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "check:public": "npm run validate:examples && npm run typecheck && npm test && npm run build",
     "clean": "node scripts/clean.mjs",
     "manifest:generate": "node scripts/generate-release-manifest.mjs",
     "validate:examples": "node --experimental-strip-types scripts/validate-examples.ts",
