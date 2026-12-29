@@ -24,8 +24,10 @@ Use Node 24.18 or a compatible later 24.x release and npm. See [package scripts]
 
 ```sh
 npm ci --ignore-scripts
-npm run build
+npm run check:public
 ```
+
+Validates the supplied forms, runs type checks and source tests, and builds the widget and server. This check does not certify compatibility with an external form producer. This command uses the checked-out source and its declared dependencies. It needs no additional repository access.
 
 The Compose example publishes port 7180 on loopback. Configure the permitted origins and hosts explicitly before starting the service.
 
